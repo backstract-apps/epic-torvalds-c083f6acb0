@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: epic-torvalds-c083f6acb0-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-3a9e8b-coll-d8b07aa671484b3abb65db02b8469b04/ # e.g. /infallible-naveen-... epic-torvalds-c083f6acb0/
+  scaleTargetRef:
+    name: epic-torvalds-c083f6acb0-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: epic-torvalds-c083f6acb0-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
